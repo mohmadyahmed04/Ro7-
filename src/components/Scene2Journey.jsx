@@ -33,10 +33,10 @@ export default function Scene2Journey({ onNext }) {
       key="scene-2"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0, transition: { duration: 1.5 } }}
-      transition={{ duration: 1.6 }}
+      exit={{ opacity: 0, transition: { duration: 1.2 } }}
+      transition={{ duration: 1.4 }}
       onClick={handleAdvance}
-      className="relative min-h-screen w-full flex flex-col justify-between p-6 sm:p-12 overflow-hidden bg-midnight cursor-pointer select-none"
+      className="relative min-h-screen w-full flex flex-col justify-between p-6 sm:p-10 md:p-12 overflow-hidden bg-midnight cursor-pointer select-none"
     >
       {/* Immersive Fullscreen Background with Ken Burns camera effect */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -49,92 +49,94 @@ export default function Scene2Journey({ onNext }) {
           <img
             src={siteConfig.images.journey}
             alt="Our Journey"
-            className="w-full h-full object-cover object-center filter brightness-[0.72] contrast-[1.04]"
+            className="w-full h-full object-cover object-center filter brightness-[0.70] contrast-[1.05]"
           />
         </motion.div>
 
-        {/* Cinematic atmospheric overlays to maintain readability while keeping original photo authentic */}
-        <div className="absolute inset-0 bg-gradient-to-t from-midnight via-midnight/40 to-midnight/60" />
-        <div className="absolute inset-0 bg-radial-vignette opacity-70" />
+        {/* Cinematic dark gradients to guarantee text legibility while honoring the authentic photograph */}
+        <div className="absolute inset-0 bg-gradient-to-t from-midnight via-midnight/50 to-midnight/70" />
       </div>
 
       {/* Top Subtle Italian Tag */}
-      <div className="relative z-10 pt-4 flex justify-between items-center text-ivory/60 text-xs">
-        <span className="font-cormorant italic tracking-widest text-sm text-gold/80">
+      <div className="relative z-10 pt-4 flex justify-between items-center text-ivory/80 text-sm">
+        <span className="font-cormorant italic tracking-widest text-base text-gold font-bold">
           Il nostro viaggio
         </span>
-        <div className="flex gap-1.5 items-center">
+        <div className="flex gap-2 items-center">
           {arabicPhrases.map((_, i) => (
             <span
               key={i}
-              className={`h-1 rounded-full transition-all duration-700 ${
-                i <= currentStep ? 'w-5 bg-gold' : 'w-1.5 bg-ivory/20'
+              className={`h-1.5 rounded-full transition-all duration-700 ${
+                i <= currentStep ? 'w-6 bg-gold shadow-[0_0_8px_#B69B76]' : 'w-2 bg-ivory/30'
               }`}
             />
           ))}
           <span
-            className={`h-1 rounded-full transition-all duration-700 ${
-              isComplete ? 'w-5 bg-gold' : 'w-1.5 bg-ivory/20'
+            className={`h-1.5 rounded-full transition-all duration-700 ${
+              isComplete ? 'w-6 bg-gold shadow-[0_0_8px_#B69B76]' : 'w-2 bg-ivory/30'
             }`}
           />
         </div>
       </div>
 
-      {/* Center Cinematic Sequential Text Reveal */}
-      <div className="relative z-10 max-w-xl mx-auto my-auto w-full text-center py-10">
-        <div className="space-y-6 sm:space-y-8" dir="rtl">
-          {arabicPhrases.map((phrase, idx) => {
-            const isVisible = idx <= currentStep;
-            const isCurrent = idx === currentStep;
+      {/* Center Cinematic Sequential Text Reveal with Legibility Glass */}
+      <div className="relative z-10 max-w-2xl mx-auto my-auto w-full text-center py-6">
+        <div className="bg-black/60 backdrop-blur-md p-6 sm:p-10 rounded-2xl border border-gold/40 shadow-[0_20px_60px_rgba(0,0,0,0.8)]">
+          <div className="space-y-6 sm:space-y-8" dir="rtl">
+            {arabicPhrases.map((phrase, idx) => {
+              const isVisible = idx <= currentStep;
+              const isCurrent = idx === currentStep;
 
-            return (
-              <AnimatePresence key={idx}>
-                {isVisible && (
-                  <motion.p
-                    initial={{ opacity: 0, y: 18, filter: 'blur(4px)' }}
-                    animate={{ 
-                      opacity: isCurrent ? 1 : 0.65, 
-                      y: 0, 
-                      filter: 'blur(0px)',
-                      scale: isCurrent ? 1.02 : 1
-                    }}
-                    transition={{ duration: 1.2, ease: "easeOut" }}
-                    className={`font-amiri text-xl sm:text-2xl md:text-3xl leading-relaxed transition-all duration-500 ${
-                      isCurrent ? 'text-ivory font-bold drop-shadow-md' : 'text-ivory/70 font-normal'
-                    }`}
-                  >
-                    {phrase}
-                  </motion.p>
-                )}
-              </AnimatePresence>
-            );
-          })}
+              return (
+                <AnimatePresence key={idx}>
+                  {isVisible && (
+                    <motion.p
+                      initial={{ opacity: 0, y: 18 }}
+                      animate={{ 
+                        opacity: isCurrent ? 1 : 0.65, 
+                        y: 0, 
+                        scale: isCurrent ? 1.03 : 1
+                      }}
+                      transition={{ duration: 1, ease: "easeOut" }}
+                      className={`font-amiri transition-all duration-500 leading-relaxed ${
+                        isCurrent 
+                          ? 'text-2xl sm:text-3xl md:text-4xl text-ivory font-bold drop-shadow-lg' 
+                          : 'text-xl sm:text-2xl md:text-3xl text-ivory/60 font-medium'
+                      }`}
+                    >
+                      {phrase}
+                    </motion.p>
+                  )}
+                </AnimatePresence>
+              );
+            })}
+          </div>
+
+          {/* Final Scene Climax Reveal */}
+          <AnimatePresence>
+            {isComplete && (
+              <motion.div
+                initial={{ opacity: 0, y: 20, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ duration: 1.5, delay: 0.3 }}
+                className="mt-10 pt-8 border-t-2 border-gold/40 flex flex-col items-center"
+              >
+                <h2
+                  dir="ltr"
+                  className="font-cormorant italic text-3xl sm:text-4xl md:text-5xl text-gold-shimmer mb-2 tracking-wide font-bold drop-shadow-md"
+                >
+                  “{closingItalian}”
+                </h2>
+                <p
+                  dir="rtl"
+                  className="font-amiri text-2xl sm:text-3xl md:text-4xl text-ivory-warm font-bold"
+                >
+                  {closingArabic}
+                </p>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
-
-        {/* Final Scene Climax Reveal */}
-        <AnimatePresence>
-          {isComplete && (
-            <motion.div
-              initial={{ opacity: 0, y: 24, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 1.8, delay: 0.4 }}
-              className="mt-12 pt-8 border-t border-gold/20 flex flex-col items-center"
-            >
-              <h2
-                dir="ltr"
-                className="font-cormorant italic text-2xl sm:text-3xl text-gold-shimmer mb-2 tracking-wide drop-shadow"
-              >
-                “{closingItalian}”
-              </h2>
-              <p
-                dir="rtl"
-                className="font-amiri text-xl sm:text-2xl text-ivory/95 font-medium"
-              >
-                {closingArabic}
-              </p>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
 
       {/* Bottom Action / Continuation Hint */}
@@ -143,24 +145,24 @@ export default function Scene2Journey({ onNext }) {
           <motion.button
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1 }}
+            transition={{ duration: 0.8 }}
             onClick={(e) => {
               e.stopPropagation();
               onNext();
             }}
-            className="flex items-center gap-2 px-6 py-3 rounded-full bg-burgundy/80 hover:bg-burgundy text-ivory border border-gold/40 shadow-lg shadow-black/50 transition-all active:scale-95"
+            className="flex items-center gap-3 px-8 py-4 rounded-full bg-burgundy hover:bg-burgundy-light text-ivory font-amiri text-xl font-bold border-2 border-gold shadow-2xl transition-all active:scale-95 cursor-pointer"
           >
-            <span className="font-amiri text-base">{continueLabel}</span>
-            <ArrowLeft className="w-4 h-4 text-gold" />
+            <span>{continueLabel}</span>
+            <ArrowLeft className="w-5 h-5 text-gold-shimmer" />
           </motion.button>
         ) : (
           <motion.div
             initial={{ opacity: 0 }}
-            animate={{ opacity: 0.5 }}
-            className="flex items-center gap-2 text-ivory/50 text-xs font-sans tracking-wide"
+            animate={{ opacity: 0.8 }}
+            className="flex items-center gap-2 text-gold-light text-sm font-amiri font-bold tracking-wide bg-black/60 px-4 py-1.5 rounded-full border border-gold/30 shadow-md"
           >
             <span>المسي الشاشة للمتابعة</span>
-            <ChevronDown className="w-3.5 h-3.5 animate-bounce" />
+            <ChevronDown className="w-4 h-4 animate-bounce text-gold" />
           </motion.div>
         )}
       </div>
